@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completa de Microsoft Excel - Semana del 6 al 24 de Julio 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        img, iframe, video, embed { max-width: 100%; height: auto; }
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            background: linear-gradient(165deg, #0a0e1a 0%, #111827 25%, #1a2332 50%, #0f172a 75%, #080c14 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #334155;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; padding-top: 24px; }
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 28px;
+            padding: 48px 40px;
+            text-align: center;
+            margin-bottom: 32px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28), 0 6px 16px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899, #f43f5e);
+            opacity: 0.85;
+        }
+        .school-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .school-info img {
+            width: 80px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .school-name { text-align: left; }
+        .school-name h3 { color: #2c5aa0; font-size: 1.3em; }
+        .school-name p { color: #666; font-size: 0.9em; }
+        h1 { color: #1e40af; font-size: 2.6em; margin: 20px 0 10px; font-weight: 700; letter-spacing: -0.5px; }
+        .subtitle { color: #666; font-size: 1.2em; }
+        .day-nav {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50px;
+            backdrop-filter: blur(40px) saturate(2.5);
+            -webkit-backdrop-filter: blur(40px) saturate(2.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s;
+            width: auto;
+            min-width: min-content;
+            max-width: 98vw;
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(0) scale(1);
+            z-index: 1000;
+            opacity: 1;
+            visibility: visible;
+        }
+        .day-nav.nav-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(-50%) translateY(-80px) scale(0.85);
+        }
+        .day-nav.nav-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+        .day-nav a {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            color: rgba(255, 255, 255, 0.95);
+            background: rgba(79, 70, 229, 0.35);
+            font-size: 0.78em;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(6px) saturate(1.3);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .day-nav a:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+            background: rgba(67, 56, 202, 0.6);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .day-nav a.active {
+            background: rgba(219, 39, 119, 0.55);
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .day-nav a.today {
+            background: rgba(34, 197, 94, 0.6) !important;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.35), 0 4px 12px rgba(34, 197, 94, 0.25);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: white !important;
+            animation: todayPulse 2.5s infinite;
+        }
+        @keyframes todayPulse {
+            0%, 100% { box-shadow: 0 0 12px rgba(34, 197, 94, 0.3), 0 2px 8px rgba(34, 197, 94, 0.2); }
+            50% { box-shadow: 0 0 24px rgba(34, 197, 94, 0.5), 0 4px 16px rgba(34, 197, 94, 0.4); }
+        }
+        .nav-theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(245, 158, 11, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.95em;
+            margin-left: 6px;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0;
+            backdrop-filter: blur(8px) saturate(1.3);
+        }
+        .nav-theme-toggle:hover {
+            transform: scale(1.12) rotate(15deg);
+            background: rgba(245, 158, 11, 0.6);
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+        }
+        .day-section {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 28px;
+            padding: 44px;
+            margin-bottom: 32px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            position: relative;
+            overflow: hidden;
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .day-section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #f43f5e);
+            opacity: 0.7;
+        }
+        .day-header {
+            background: linear-gradient(135deg, #3730a3 0%, #5b21b6 30%, #4f46e5 60%, #6366f1 100%);
+            color: white;
+            padding: 36px;
+            border-radius: 20px;
+            margin-bottom: 32px;
+            text-align: center;
+            box-shadow: 0 12px 40px rgba(79, 70, 229, 0.3), 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .day-header h2 { font-size: 2em; margin-bottom: 10px; color: white; border: none; display: block; }
+        .day-header .day-theme { font-size: 1.3em; opacity: 0.9; margin-bottom: 10px; }
+        .day-header .day-objective {
+            margin-top: 15px;
+            font-size: 1em;
+            background: rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 10px;
+        }
+        .day-date { font-size: 1em; margin-top: 8px; opacity: 0.95; font-weight: bold; }
+        .notebook-area {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-left: 5px solid #ffc107;
+            border-radius: 0 20px 20px 0;
+            padding: 32px;
+            margin: 28px 0;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(255, 193, 7, 0.1), 0 1px 4px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .notebook-area:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 24px rgba(255, 193, 7, 0.15), 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .notebook-area::before {
+            content: "📓 COPIAR EN CUADERNO";
+            display: block;
+            background: #ffc107;
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+        .computer-area {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196F3;
+            border-radius: 0 20px 20px 0;
+            padding: 32px;
+            margin: 28px 0;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(33, 150, 243, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .computer-area:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 24px rgba(33, 150, 243, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .computer-area::before {
+            content: "💻 TRABAJAR EN COMPUTADORA";
+            display: block;
+            background: #2196F3;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+        .image-area {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #4CAF50;
+            border-radius: 0 20px 20px 0;
+            padding: 32px;
+            margin: 28px 0;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(76, 175, 80, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .image-area:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 24px rgba(76, 175, 80, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .image-area::before {
+            content: "🖼️ IMAGENES ILUSTRATIVAS";
+            display: block;
+            background: #4CAF50;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+        .definition-area {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 5px solid #9C27B0;
+            border-radius: 0 20px 20px 0;
+            padding: 32px;
+            margin: 28px 0;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(156, 39, 176, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .definition-area:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 24px rgba(156, 39, 176, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .definition-area::before {
+            content: "📖 DEFINICIONES IMPORTANTES";
+            display: block;
+            background: #9C27B0;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+        .exercise-area {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 5px solid #FF9800;
+            border-radius: 0 20px 20px 0;
+            padding: 32px;
+            margin: 28px 0;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(255, 152, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .exercise-area:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 24px rgba(255, 152, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .exercise-area::before {
+            content: "🎯 EJERCICIOS PRACTICOS";
+            display: block;
+            background: #FF9800;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+        .tip-area {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+            border-left: 5px solid #E91E63;
+            border-radius: 0 20px 20px 0;
+            padding: 32px;
+            margin: 28px 0;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(233, 30, 99, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .tip-area:hover {
+            transform: translateX(4px);
+            box-shadow: 0 6px 24px rgba(233, 30, 99, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .tip-area::before {
+            content: "💡 CONSEJOS IMPORTANTES";
+            display: block;
+            background: #E91E63;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+        h2 {
+            color: #1e3a8a;
+            font-size: 1.9em;
+            margin-bottom: 22px;
+            border-bottom: 2px solid #c7d2fe;
+            padding-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        h3 { color: #1a5276; font-size: 1.4em; margin: 25px 0 15px; border-bottom: 2px solid #ddd; padding-bottom: 8px; }
+        h4 { color: #2c5aa0; font-size: 1.15em; margin: 20px 0 10px; }
+        .icon { font-size: 1.2em; }
+        .area-content p { margin-bottom: 12px; text-align: justify; }
+        .area-content ol, .area-content ul { margin-left: 25px; margin-bottom: 15px; }
+        .area-content li { margin-bottom: 8px; }
+        .illustration-img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin: 10px 0;
+            display: block;
+        }
+        .img-caption {
+            font-size: 0.9em;
+            color: #666;
+            text-align: center;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, #3730a3 0%, #5b21b6 50%, #7c3aed 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            font-size: 0.95em;
+        }
+        .comparison-table td {
+            padding: 18px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+            transition: background 0.2s ease;
+        }
+        .comparison-table tr:hover { background: #f1f5f9; }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        .checklist li::before {
+            content: "⬜";
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+        }
+        .shortcut-key {
+            background: #2c5aa0;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: "Courier New", monospace;
+            font-size: 0.9em;
+        }
+        .homework-box {
+            background: linear-gradient(135deg, #be185d 0%, #db2777 30%, #ec4899 60%, #f43f5e 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 22px;
+            margin-top: 24px;
+            box-shadow: 0 12px 32px rgba(236, 72, 153, 0.28), 0 4px 12px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .homework-box h4 { color: white; margin-bottom: 10px; }
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899, #f43f5e);
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.2s ease;
+            box-shadow: 0 0 16px rgba(99, 102, 241, 0.5);
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.3em;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(79, 70, 229, 0.4), 0 2px 8px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.08);
+            box-shadow: 0 12px 36px rgba(79, 70, 229, 0.5), 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        .search-container {
+            max-width: 600px;
+            margin: 24px auto;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 16px 56px 16px 26px;
+            border: 2px solid #c7d2fe;
+            border-radius: 32px;
+            font-size: 1em;
+            outline: none;
+            transition: all 0.4s ease;
+            background: white;
+            color: #334155;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        .search-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 24px rgba(99, 102, 241, 0.18), 0 6px 16px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        .search-input::placeholder { color: #94a3b8; }
+        .search-btn {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+        }
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            max-height: 320px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            margin-top: 10px;
+            border: 1px solid #f1f5f9;
+        }
+        .search-results.active { display: block; }
+        .search-result-item {
+            padding: 14px 22px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            transition: all 0.2s ease;
+        }
+        .search-result-item:hover { background: #f0f4ff; }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-title { font-weight: 600; color: #4f46e5; font-size: 0.95em; }
+        .search-result-preview { color: #64748b; font-size: 0.85em; margin-top: 4px; line-height: 1.4; }
+        .area-toggle {
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+            padding-right: 30px;
+        }
+        .area-toggle::after {
+            content: "▼";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8em;
+            transition: transform 0.3s;
+            color: inherit;
+        }
+        .area-toggle.collapsed::after { transform: translateY(-50%) rotate(-90deg); }
+        .area-content {
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, padding 0.4s ease;
+            max-height: 20000px;
+            opacity: 1;
+        }
+        .area-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin: 0;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 30px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.05em;
+        }
+        footer p { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+        .teacher-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        body.dark-mode { background: linear-gradient(160deg, #020617 0%, #0f172a 40%, #1e1b4b 100%); }
+        body.dark-mode header,
+        body.dark-mode .day-section {
+            background: rgba(15, 23, 42, 0.97);
+            color: #e2e8f0;
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        body.dark-mode h1 { color: #93c5fd; }
+        body.dark-mode h2 { color: #93c5fd; border-bottom-color: #4f46e5; }
+        body.dark-mode h3 { color: #a5b4fc; }
+        body.dark-mode h4 { color: #93c5fd; }
+        body.dark-mode .subtitle { color: #94a3b8; }
+        body.dark-mode .school-name h3 { color: #93c5fd; }
+        body.dark-mode .school-name p { color: #94a3b8; }
+        body.dark-mode .area-content p { color: #cbd5e1; }
+        body.dark-mode .area-content li { color: #cbd5e1; }
+        body.dark-mode .img-caption { color: #94a3b8; }
+        body.dark-mode .comparison-table { background: #1e293b; border-color: #334155; }
+        body.dark-mode .comparison-table td { border-bottom-color: #334155; color: #cbd5e1; }
+        body.dark-mode .comparison-table tr:hover { background: #1e293b; }
+        body.dark-mode .notebook-area,
+        body.dark-mode .computer-area,
+        body.dark-mode .image-area,
+        body.dark-mode .definition-area,
+        body.dark-mode .exercise-area,
+        body.dark-mode .tip-area {
+            filter: brightness(0.88) saturate(0.9);
+        }
+        body.dark-mode .search-input {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-color: #334155;
+        }
+        body.dark-mode .search-results {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        body.dark-mode .search-result-item { border-bottom-color: #334155; }
+        body.dark-mode .search-result-item:hover { background: #1e293b; }
+        body.dark-mode .search-result-title { color: #93c5fd; }
+        body.dark-mode .search-result-preview { color: #94a3b8; }
+        body.dark-mode .day-nav {
+            background: rgba(15, 23, 42, 0.08);
+            color: #e2e8f0;
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px) saturate(2.5);
+            -webkit-backdrop-filter: blur(40px) saturate(2.5);
+        }
+        body.dark-mode .day-nav.nav-hidden {
+            background: transparent;
+            box-shadow: none;
+            border-color: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        body.dark-mode .day-nav a {
+            background: rgba(79, 70, 229, 0.25);
+            border-color: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        body.dark-mode .day-nav a:hover {
+            background: rgba(67, 56, 202, 0.5);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        body.dark-mode .day-nav a.active {
+            background: rgba(219, 39, 119, 0.45);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        body.dark-mode .day-nav a.today {
+            background: rgba(34, 197, 94, 0.55) !important;
+            box-shadow: 0 0 16px rgba(34, 197, 94, 0.3), 0 4px 12px rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+        }
+        body.dark-mode .nav-theme-toggle {
+            background: rgba(99, 102, 241, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        body.dark-mode .nav-theme-toggle:hover {
+            background: rgba(99, 102, 241, 0.55);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+        .nav-clock {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px) saturate(1.5);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            cursor: default;
+            min-width: 120px;
+        }
+        .nav-clock:hover {
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .nav-clock-main {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85em;
+            font-weight: 700;
+            font-family: "Courier New", monospace;
+            letter-spacing: 0.5px;
+        }
+        .nav-clock-icon { font-size: 0.9em; }
+        .nav-clock-time { font-variant-numeric: tabular-nums; }
+        .nav-clock-date {
+            font-size: 0.65em;
+            font-weight: 500;
+            opacity: 0.85;
+            margin-top: 2px;
+            letter-spacing: 0.3px;
+            text-align: center;
+        }
+        body.dark-mode .nav-clock {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.9);
+        }
+        @media (max-width: 768px) {
+            .container { padding: 16px; padding-top: 16px; }
+            h1 { font-size: 1.8em; }
+            .day-section { padding: 20px; }
+            .day-header h2 { font-size: 1.5em; }
+            .notebook-area, .computer-area, .image-area, .definition-area, .exercise-area, .tip-area { padding: 20px; }
+            .day-nav {
+                gap: 6px;
+                padding: 8px 14px;
+                max-width: 96vw;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-radius: 24px;
+            }
+            .day-nav a { padding: 6px 9px; font-size: 0.72em; flex-shrink: 0; }
+            .nav-theme-toggle { width: 32px; height: 32px; font-size: 0.9em; margin-left: 4px; flex-shrink: 0; }
+            .nav-clock { padding: 5px 8px; min-width: 90px; }
+            .nav-clock-main { font-size: 0.72em; }
+            .nav-clock-date { font-size: 0.6em; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 12px; padding-top: 12px; }
+            h1 { font-size: 1.5em; }
+            .day-section { padding: 16px; }
+            .day-header { padding: 20px; }
+            .day-header h2 { font-size: 1.3em; }
+            .notebook-area, .computer-area, .image-area, .definition-area, .exercise-area, .tip-area { padding: 16px; }
+            .day-nav {
+                gap: 5px;
+                padding: 8px 10px;
+                max-width: 95vw;
+                flex-wrap: wrap;
+                justify-content: center;
+                border-radius: 20px;
+            }
+            .day-nav a { padding: 5px 8px; font-size: 0.68em; border-radius: 16px; flex-shrink: 0; }
+            .nav-clock { padding: 4px 6px; min-width: 80px; }
+            .nav-clock-main { font-size: 0.68em; }
+            .nav-clock-date { font-size: 0.55em; }
+            .nav-theme-toggle { width: 28px; height: 28px; font-size: 0.8em; flex-shrink: 0; }
+            header { padding: 24px 16px; }
+            .school-info { gap: 12px; }
+            .school-info img { width: 60px; }
+            .school-name h3 { font-size: 1em; }
+            .school-name p { font-size: 0.8em; }
+        }
+        @media print {
+            .day-nav, .back-to-top, .scroll-progress { display: none !important; }
+            .day-section { opacity: 1 !important; transform: none !important; }
+            body { background: white !important; }
+            .day-section, header { box-shadow: none !important; background: white !important; }
+        }
+        .day-section.locked {
+            position: relative;
+        }
+        .day-section.locked .area-content,
+        .day-section.locked .day-header .day-theme,
+        .day-section.locked .day-header .day-objective,
+        .day-section.locked .homework-box {
+            display: none !important;
+        }
+        .day-section.locked .day-header {
+            margin-bottom: 0;
+            filter: grayscale(0.6) brightness(0.85);
+        }
+        .day-section.locked .day-header h2::after {
+            content: " 🔒";
+            opacity: 0.7;
+        }
+        .lock-overlay {
+            display: none;
+        }
+        .day-section.locked .lock-overlay {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+            border-radius: 20px;
+            margin-top: 24px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        .day-section.locked .lock-overlay::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            animation: lockPulse 3s ease-in-out infinite;
+        }
+        @keyframes lockPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .lock-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            z-index: 1;
+            animation: lockBounce 2s ease-in-out infinite;
+        }
+        @keyframes lockBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .lock-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .lock-subtitle {
+            font-size: 1em;
+            opacity: 0.85;
+            margin-bottom: 8px;
+            z-index: 1;
+        }
+        .lock-date {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #fbbf24;
+            margin-bottom: 25px;
+            z-index: 1;
+        }
+        .lock-password-box {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            z-index: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .lock-input {
+            padding: 12px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1em;
+            width: 220px;
+            outline: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .lock-input::placeholder { color: rgba(255, 255, 255, 0.5); }
+        .lock-input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .lock-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+        }
+        .lock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+        }
+        .lock-hint {
+            margin-top: 15px;
+            font-size: 0.85em;
+            opacity: 0.7;
+            z-index: 1;
+        }
+        .lock-error {
+            color: #fca5a5;
+            font-size: 0.9em;
+            margin-top: 10px;
+            z-index: 1;
+            min-height: 20px;
+        }
+        .lock-success {
+            color: #86efac;
+            font-size: 0.9em;
+            margin-top: 10px;
+            z-index: 1;
+        }
+        .unlock-animation {
+            animation: unlockFade 0.8s ease forwards;
+        }
+        @keyframes unlockFade {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.95); }
+            100% { opacity: 0; transform: scale(0.9); height: 0; padding: 0; margin: 0; overflow: hidden; }
+        }
+        body.dark-mode .day-section.locked .lock-overlay {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+        }
+    </style>
+    <base target="_blank">
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="container">
+        <header>
+            <div class="school-info">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlGRYMf0doBtSJA2ePvivB6ncvsCEvAxhMV9ES8FFNR5FvgD1XWCkbhOl3atJHGDuXAVGXNKIZmnQPUVV1Q5MB2G93qQjAvEFwPluRvy44S1_gqNfWi_gVjg-YN2yN_VXaI_AT8ld-lpapr8a4qMd1tbH63mZbWBJSs1bVIvOIdjhb/s220/logo.jpg" 
+                     alt="Logo Escuela Nacional de Ciencias Comerciales Solola">
+                <div class="school-name">
+                    <h3>Escuela Nacional de Ciencias Comerciales Solola</h3>
+                    <p>Formando lideres para el desarrollo de Guatemala</p>
+                </div>
+            </div>
+            <div style="font-size: 4em;">📊</div>
+            <h1>Guia Completa de Microsoft Excel</h1>
+            <p class="subtitle">5 Dias de Aprendizaje: Lunes 20 al Viernes 24 de Julio 2026</p>
+            <p style="margin-top: 15px; color: #888;">Material organizado para mejor aprendizaje</p>
+            <p style="margin-top: 10px; color: #2c5aa0; font-weight: bold; font-size: 1.1em;">📅 Semana del 6 al 24 de Julio 2026</p>
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Buscar en la guia... (ej: formula, formato, celda)" autocomplete="off">
+                <button class="search-btn" id="searchBtn">🔎</button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </header>
+
+        <div class="day-nav" id="dayNav">
+            <a href="#lunes" data-day="1" data-date="2026-07-20">📘 Lunes 20</a>
+            <a href="#martes" data-day="2" data-date="2026-07-21">📗 Martes 21</a>
+            <a href="#miercoles" data-day="3" data-date="2026-07-22">📙 Miercoles 22</a>
+            <a href="#jueves" data-day="4" data-date="2026-07-23">📕 Jueves 23</a>
+            <a href="#viernes" data-day="5" data-date="2026-07-24">📓 Viernes 24</a>
+            <div class="nav-clock" id="navClock" title="Hora y fecha actual">
+                <div class="nav-clock-main">
+                    <span class="nav-clock-icon">🕐</span>
+                    <span class="nav-clock-time" id="clockTime">--:--:--</span>
+                </div>
+                <div class="nav-clock-date" id="clockDate">---</div>
+            </div>
+            <button class="nav-theme-toggle" id="themeToggle" title="Cambiar tema">🌙</button>
+        </div>
+
+        <section class="day-section locked" id="lunes" data-unlock-date="2026-07-20" data-password="COMBINA20">
+            <div class="day-header">
+                <h2>📘 Lunes 20 de Julio - Combinacion y Alineacion de Celdas</h2>
+                <div class="day-theme">Aprender a unir celdas y organizar el contenido visualmente</div>
+                <div class="day-objective">
+                    <strong>Objetivo del tema:</strong> Dominar las tecnicas de combinacion de celdas, alineacion de texto y orientacion para crear hojas de calculo ordenadas y profesionales.
+                </div>
+            </div>
+
+            <div class="lock-overlay" id="lock-lunes">
+                <div class="lock-icon">🔒</div>
+                <div class="lock-title">Contenido Bloqueado</div>
+                <div class="lock-subtitle">Este tema se desbloqueara automaticamente el:</div>
+                <div class="lock-date">📅 Lunes 20 de Julio</div>
+                <div class="lock-password-box">
+                    <input type="password" class="lock-input" id="input-lunes" placeholder="🔑 Contrasena del dia..." autocomplete="off">
+                    <button class="lock-btn" onclick="unlockDay('lunes')">Desbloquear</button>
+                </div>
+                <div class="lock-error" id="error-lunes"></div>
+                <div class="lock-hint">💡 Pide la contrasena a tu catedratico para acceder antes de tiempo</div>
+            </div>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Combinacion y Alineacion de Celdas</h3>
+                    <p>La <strong>combinacion de celdas</strong> permite unir varias celdas en una sola para crear titulos, encabezados o espacios mas amplios. La <strong>alineacion</strong> controla como se posiciona el texto dentro de las celdas.</p>
+                    <p><strong>Tipos de combinacion de celdas:</strong></p>
+                    <ul>
+                        <li><strong>Combinar y centrar:</strong> Une las celdas seleccionadas y centra el contenido</li>
+                        <li><strong>Combinar en fila:</strong> Une celdas horizontalmente en la misma fila</li>
+                        <li><strong>Combinar celdas:</strong> Une las celdas sin formato especial</li>
+                        <li><strong>Centrar en seleccion:</strong> Centra el contenido sin unir las celdas</li>
+                    </ul>
+                    <p><strong>Tipos de alineacion horizontal:</strong></p>
+                    <ul>
+                        <li><strong>Alinear a la izquierda:</strong> El texto se alinea al borde izquierdo de la celda</li>
+                        <li><strong>Centrar:</strong> El texto se centra horizontalmente</li>
+                        <li><strong>Alinear a la derecha:</strong> El texto se alinea al borde derecho</li>
+                        <li><strong>Justificar:</strong> El texto se distribuye uniformemente</li>
+                    </ul>
+                    <p><strong>Tipos de alineacion vertical:</strong></p>
+                    <ul>
+                        <li><strong>Superior:</strong> El texto se alinea en la parte superior</li>
+                        <li><strong>Centro:</strong> El texto se centra verticalmente</li>
+                        <li><strong>Inferior:</strong> El texto se alinea en la parte inferior</li>
+                    </ul>
+                    <p><strong>Orientacion del texto:</strong></p>
+                    <ul>
+                        <li><strong>Horizontal:</strong> Texto normal de izquierda a derecha</li>
+                        <li><strong>Vertical:</strong> Texto de arriba hacia abajo</li>
+                        <li><strong>Angulo personalizado:</strong> Inclina el texto a cualquier angulo</li>
+                        <li><strong>Ajustar texto:</strong> El texto se ajusta dentro de la celda sin salirse</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 1</h3>
+                    <h4>Como combinar celdas paso a paso</h4>
+                    <ol>
+                        <li><strong>Selecciona</strong> las celdas que deseas combinar (arrastra el mouse)</li>
+                        <li>Ve a la pestana <strong>Inicio</strong></li>
+                        <li>En el grupo <strong>Alineacion</strong>, haz clic en <strong>Combinar y centrar</strong></li>
+                        <li>Las celdas se uniran en una sola y el texto se centrara</li>
+                    </ol>
+                    <h4>Atajos de teclado para alineacion</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Alineacion</th>
+                                <th>Atajo de teclado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Alinear a la izquierda</td>
+                                <td><span class="shortcut-key">Ctrl + L</span></td>
+                            </tr>
+                            <tr>
+                                <td>Centrar</td>
+                                <td><span class="shortcut-key">Ctrl + E</span></td>
+                            </tr>
+                            <tr>
+                                <td>Alinear a la derecha</td>
+                                <td><span class="shortcut-key">Ctrl + R</span></td>
+                            </tr>
+                            <tr>
+                                <td>Justificar</td>
+                                <td><span class="shortcut-key">Ctrl + J</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4>Consideraciones importantes al combinar celdas</h4>
+                    <ul>
+                        <li>Solo el contenido de la <strong>celda superior izquierda</strong> se conserva al combinar</li>
+                        <li>El resto del contenido de las celdas combinadas se <strong>elimina</strong></li>
+                        <li>Las celdas combinadas pueden causar problemas con <strong>filtros y ordenamientos</strong></li>
+                        <li>Para descombinar: selecciona la celda combinada y haz clic en <strong>Combinar y centrar</strong> de nuevo</li>
+                        <li>Usa <strong>Centrar en seleccion</strong> si necesitas centrar sin perder datos de otras celdas</li>
+                    </ul>
+                    <h4>Ajustar texto y sangria</h4>
+                    <ul>
+                        <li><strong>Ajustar texto:</strong> Permite que el texto ocupe varias lineas dentro de una celda</li>
+                        <li><strong>Disminuir sangria:</strong> Mueve el texto hacia la izquierda</li>
+                        <li><strong>Aumentar sangria:</strong> Mueve el texto hacia la derecha</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 1</h3>
+                    <p><strong>Ejercicios practicos:</strong></p>
+                    <ol>
+                        <li>Crea una tabla con las columnas: <strong>Producto, Precio, Cantidad, Total</strong></li>
+                        <li>Selecciona las celdas <strong>A1:D1</strong> y usa <strong>Combinar y centrar</strong> para crear un titulo "LISTA DE PRODUCTOS"</li>
+                        <li>Aplica <strong>negrita</strong> y <strong>tamano 16</strong> al titulo combinado</li>
+                        <li>Centra los encabezados de columna (Producto, Precio, etc.) usando <span class="shortcut-key">Ctrl + E</span></li>
+                        <li>Alinea los precios a la <strong>derecha</strong> usando <span class="shortcut-key">Ctrl + R</span></li>
+                        <li>Prueba la <strong>orientacion del texto</strong>: selecciona un encabezado y giralo 45 grados</li>
+                        <li>En una celda escribe un texto largo y activa <strong>Ajustar texto</strong> para que no se salga</li>
+                        <li>Crea un <strong>horario de clases</strong> usando combinacion de celdas para los bloques de hora</li>
+                        <li>Prueba <strong>Centrar en seleccion</strong> vs <strong>Combinar y centrar</strong> y observa la diferencia</li>
+                        <li>Guarda el archivo como <strong>"Combinar_Alinear.xlsx"</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 1</h3>
+                    <p><strong>Cuidado al combinar:</strong> Si combinas celdas que contienen datos importantes, solo se conservara el contenido de la celda superior izquierda. Los demas datos se perderan. Copia la informacion antes de combinar si es necesario.</p>
+                    <p><strong>Alternativa segura:</strong> Si solo necesitas que un titulo se vea centrado sobre varias columnas, usa <strong>"Centrar en seleccion"</strong> en lugar de "Combinar y centrar". Asi mantienes la estructura de las celdas intacta.</p>
+                    <p><strong>Ajustar texto es tu aliado:</strong> En lugar de hacer las columnas muy anchas, usa "Ajustar texto" para que el contenido ocupe varias lineas dentro de la misma celda. Esto mantiene tu hoja compacta y legible.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRACTICOS - Tema 1</h3>
+                    <ul class="checklist">
+                        <li>Crea un titulo principal combinando A1:F1 y aplicale formato de titulo</li>
+                        <li>Diseña un horario escolar con dias de la semana y horas, usando combinacion de celdas</li>
+                        <li>Crea una factura con el encabezado "FACTURA" combinado y centrado sobre toda la tabla</li>
+                        <li>Prueba diferentes angulos de orientacion de texto para los encabezados de una tabla</li>
+                        <li>Crea una tabla donde uses alineacion izquierda, centrada y derecha en diferentes columnas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="day-section locked" id="martes" data-unlock-date="2026-07-21" data-password="ESTILO21">
+            <div class="day-header">
+                <h2>📗 Martes 21 de Julio - Aplicacion de Estilos y Temas</h2>
+                <div class="day-theme">Dar formato visual profesional a las hojas de calculo</div>
+                <div class="day-objective">
+                    <strong>Objetivo del tema:</strong> Aprender a aplicar estilos predefinidos, temas de color y formatos de celda para crear documentos visualmente atractivos y profesionales.
+                </div>
+            </div>
+
+            <div class="lock-overlay" id="lock-martes">
+                <div class="lock-icon">🔒</div>
+                <div class="lock-title">Contenido Bloqueado</div>
+                <div class="lock-subtitle">Este tema se desbloqueara automaticamente el:</div>
+                <div class="lock-date">📅 Martes 21 de Julio</div>
+                <div class="lock-password-box">
+                    <input type="password" class="lock-input" id="input-martes" placeholder="🔑 Contrasena del dia..." autocomplete="off">
+                    <button class="lock-btn" onclick="unlockDay('martes')">Desbloquear</button>
+                </div>
+                <div class="lock-error" id="error-martes"></div>
+                <div class="lock-hint">💡 Pide la contrasena a tu catedratico para acceder antes de tiempo</div>
+            </div>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Estilos y Temas en Excel</h3>
+                    <p>Los <strong>estilos de celda</strong> son combinaciones predefinidas de formato (fuente, color, bordes) que se aplican con un solo clic. Los <strong>temas</strong> son conjuntos coordinados de colores, fuentes y efectos que dan una apariencia uniforme a todo el documento.</p>
+                    <p><strong>Estilos de celda predefinidos:</strong></p>
+                    <ul>
+                        <li><strong>Normal:</strong> Sin formato especial</li>
+                        <li><strong>Titulo:</strong> Fuente grande y negrita para titulos principales</li>
+                        <li><strong>Encabezado 1, 2, 3:</strong> Diferentes niveles de titulos jerarquicos</li>
+                        <li><strong>Total:</strong> Negrita con borde doble superior (usado en contabilidad)</li>
+                        <li><strong>Resaltar:</strong> Fondo amarillo para destacar informacion importante</li>
+                        <li><strong>Bueno:</strong> Fondo verde para indicar valores positivos</li>
+                        <li><strong>Malo:</strong> Fondo rojo para indicar valores negativos</li>
+                        <li><strong>Neutral:</strong> Fondo amarillo para valores intermedios</li>
+                        <li><strong>Calculado:</strong> Cursiva para valores obtenidos por formulas</li>
+                        <li><strong>Explicativo:</strong> Gris para notas o comentarios</li>
+                    </ul>
+                    <p><strong>Componentes de un tema:</strong></p>
+                    <ul>
+                        <li><strong>Colores del tema:</strong> Paleta de colores coordinados (12 colores)</li>
+                        <li><strong>Fuentes del tema:</strong> Fuente para titulos y fuente para cuerpo de texto</li>
+                        <li><strong>Efectos del tema:</strong> Estilos visuales para formas y graficos</li>
+                    </ul>
+                    <p><strong>Formato de tabla:</strong></p>
+                    <ul>
+                        <li>Excel ofrece mas de <strong>60 estilos de tabla</strong> predefinidos</li>
+                        <li>Incluyen colores alternos, filtros automaticos y bordes</li>
+                        <li>Se aplican seleccionando el rango de datos y eligiendo un estilo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 2</h3>
+                    <h4>Como aplicar estilos de celda</h4>
+                    <ol>
+                        <li><strong>Selecciona</strong> la celda o rango de celdas</li>
+                        <li>Ve a la pestana <strong>Inicio</strong></li>
+                        <li>En el grupo <strong>Estilos</strong>, haz clic en <strong>Estilos de celda</strong></li>
+                        <li>Elige el estilo deseado de la galeria</li>
+                    </ol>
+                    <h4>Como aplicar un tema</h4>
+                    <ol>
+                        <li>Ve a la pestana <strong>Diseño de pagina</strong></li>
+                        <li>En el grupo <strong>Temas</strong>, haz clic en <strong>Temas</strong></li>
+                        <li>Pasa el mouse sobre los temas para ver una vista previa</li>
+                        <li>Haz clic en el tema que deseas aplicar</li>
+                    </ol>
+                    <h4>Como dar formato como tabla</h4>
+                    <ol>
+                        <li><strong>Selecciona</strong> el rango de datos (incluyendo encabezados)</li>
+                        <li>Ve a <strong>Inicio → Estilos → Dar formato como tabla</strong></li>
+                        <li>Elige un estilo visual de la galeria</li>
+                        <li>Confirma el rango y si tu tabla tiene encabezados</li>
+                        <li>Automaticamente se aplican: colores alternos, filtros y bordes</li>
+                    </ol>
+                    <h4>Personalizar colores del tema</h4>
+                    <ol>
+                        <li>Ve a <strong>Diseño de pagina → Temas → Colores</strong></li>
+                        <li>Elige una paleta predefinida o <strong>Personalizar colores...</strong></li>
+                        <li>Asigna colores personalizados a cada categoria del tema</li>
+                        <li>Guarda tu combinacion con un nombre</li>
+                    </ol>
+                    <h4>Personalizar fuentes del tema</h4>
+                    <ol>
+                        <li>Ve a <strong>Diseño de pagina → Temas → Fuentes</strong></li>
+                        <li>Elige una combinacion predefinida o <strong>Personalizar fuentes...</strong></li>
+                        <li>Selecciona fuente para titulos y fuente para cuerpo</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 2</h3>
+                    <p><strong>Ejercicios practicos:</strong></p>
+                    <ol>
+                        <li>Crea una tabla con datos de <strong>ventas mensuales</strong> (mes, producto, cantidad, total)</li>
+                        <li>Aplica el estilo de celda <strong>Titulo</strong> al encabezado principal</li>
+                        <li>Aplica <strong>Encabezado 1</strong> a los titulos de seccion</li>
+                        <li>Usa el estilo <strong>Total</strong> en la fila de totales</li>
+                        <li>Resalta las celdas con valores mayores a 1000 usando el estilo <strong>Bueno</strong></li>
+                        <li>Aplica <strong>Dar formato como tabla</strong> a toda la tabla de datos</li>
+                        <li>Prueba diferentes <strong>temas</strong> de la pestana Diseno de pagina y observa como cambian los colores</li>
+                        <li>Cambia los <strong>colores del tema</strong> a una paleta personalizada</li>
+                        <li>Cambia las <strong>fuentes del tema</strong> y observa como se actualiza todo el documento</li>
+                        <li>Guarda tu tema personalizado para usarlo en otros archivos</li>
+                        <li>Guarda el archivo como <strong>"Estilos_Temas.xlsx"</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 2</h3>
+                    <p><strong>Consistencia visual:</strong> Usa los mismos estilos para elementos similares en toda tu hoja. Por ejemplo: siempre usa "Encabezado 1" para titulos de seccion y "Total" para filas de totales. Esto crea un documento profesional y facil de leer.</p>
+                    <p><strong>Temas son globales:</strong> Al cambiar el tema, TODOS los elementos que usan colores del tema se actualizan automaticamente. Esto incluye graficos, formas y tablas formateadas. Es la forma mas rapida de cambiar la apariencia completa de tu documento.</p>
+                    <p><strong>Formato de tabla inteligente:</strong> Cuando aplicas "Dar formato como tabla", Excel agrega automaticamente filtros en los encabezados y alterna colores en las filas. Tambien puedes activar la fila de totales (Diseño → Fila de totales) que calcula sumas automaticamente.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRACTICOS - Tema 2</h3>
+                    <ul class="checklist">
+                        <li>Crea un presupuesto familiar y aplica estilos de celda para diferenciar ingresos, gastos y totales</li>
+                        <li>Diseña un reporte de ventas usando "Dar formato como tabla" con un estilo de color diferente</li>
+                        <li>Crea un documento y prueba al menos 5 temas diferentes, observando los cambios</li>
+                        <li>Diseña tu propia paleta de colores de tema y guardala con tu nombre</li>
+                        <li>Crea una tabla de calificaciones usando estilos Bueno/Malo/Neutral segun la nota</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="day-section locked" id="miercoles" data-unlock-date="2026-07-22" data-password="FILAS22">
+            <div class="day-header">
+                <h2>📙 Miercoles 22 de Julio - Insercion y Eliminacion de Filas, Columnas y Hojas</h2>
+                <div class="day-theme">Gestionar la estructura de la hoja de calculo de manera eficiente</div>
+                <div class="day-objective">
+                    <strong>Objetivo del tema:</strong> Dominar las tecnicas para insertar y eliminar filas, columnas y hojas de trabajo, asi como organizar multiples hojas dentro de un libro.
+                </div>
+            </div>
+
+            <div class="lock-overlay" id="lock-miercoles">
+                <div class="lock-icon">🔒</div>
+                <div class="lock-title">Contenido Bloqueado</div>
+                <div class="lock-subtitle">Este tema se desbloqueara automaticamente el:</div>
+                <div class="lock-date">📅 Miercoles 22 de Julio</div>
+                <div class="lock-password-box">
+                    <input type="password" class="lock-input" id="input-miercoles" placeholder="🔑 Contrasena del dia..." autocomplete="off">
+                    <button class="lock-btn" onclick="unlockDay('miercoles')">Desbloquear</button>
+                </div>
+                <div class="lock-error" id="error-miercoles"></div>
+                <div class="lock-hint">💡 Pide la contrasena a tu catedratico para acceder antes de tiempo</div>
+            </div>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Gestion de Filas, Columnas y Hojas</h3>
+                    <p>Excel permite modificar la <strong>estructura</strong> de la hoja de calculo insertando o eliminando filas, columnas e incluso hojas completas. Estas operaciones son fundamentales para organizar y mantener los datos correctamente.</p>
+                    <p><strong>Conceptos clave:</strong></p>
+                    <ul>
+                        <li><strong>Fila:</strong> Linea horizontal de celdas identificada por un numero</li>
+                        <li><strong>Columna:</strong> Linea vertical de celdas identificada por una letra</li>
+                        <li><strong>Hoja de trabajo:</strong> Pagina individual dentro de un libro de Excel</li>
+                        <li><strong>Libro:</strong> Archivo de Excel que puede contener multiples hojas</li>
+                    </ul>
+                    <p><strong>Metodos para insertar filas:</strong></p>
+                    <ul>
+                        <li><strong>Clic derecho:</strong> Clic derecho en el numero de fila → Insertar</li>
+                        <li><strong>Pestana Inicio:</strong> Inicio → Celdas → Insertar → Insertar filas de hoja</li>
+                        <li><strong>Atajo de teclado:</strong> <span class="shortcut-key">Ctrl + Shift + +</span> (con fila seleccionada)</li>
+                    </ul>
+                    <p><strong>Metodos para insertar columnas:</strong></p>
+                    <ul>
+                        <li><strong>Clic derecho:</strong> Clic derecho en la letra de columna → Insertar</li>
+                        <li><strong>Pestana Inicio:</strong> Inicio → Celdas → Insertar → Insertar columnas de hoja</li>
+                        <li><strong>Atajo de teclado:</strong> <span class="shortcut-key">Ctrl + Espacio</span> (seleccionar columna) luego <span class="shortcut-key">Ctrl + Shift + +</span></li>
+                    </ul>
+                    <p><strong>Metodos para eliminar filas:</strong></p>
+                    <ul>
+                        <li><strong>Clic derecho:</strong> Clic derecho en el numero de fila → Eliminar</li>
+                        <li><strong>Pestana Inicio:</strong> Inicio → Celdas → Eliminar → Eliminar filas de hoja</li>
+                        <li><strong>Atajo de teclado:</strong> <span class="shortcut-key">Ctrl + -</span> (con fila seleccionada)</li>
+                    </ul>
+                    <p><strong>Metodos para eliminar columnas:</strong></p>
+                    <ul>
+                        <li><strong>Clic derecho:</strong> Clic derecho en la letra de columna → Eliminar</li>
+                        <li><strong>Pestana Inicio:</strong> Inicio → Celdas → Eliminar → Eliminar columnas de hoja</li>
+                        <li><strong>Atajo de teclado:</strong> <span class="shortcut-key">Ctrl + -</span> (con columna seleccionada)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 3</h3>
+                    <h4>Insertar y eliminar hojas de trabajo</h4>
+                    <p><strong>Para insertar una nueva hoja:</strong></p>
+                    <ol>
+                        <li>Clic derecho en la pestana de cualquier hoja existente</li>
+                        <li>Selecciona <strong>Insertar</strong></li>
+                        <li>Elige <strong>Hoja de trabajo</strong> y presiona Aceptar</li>
+                        <li>O usa el boton <strong>+</strong> que aparece junto a las pestanas de hojas</li>
+                    </ol>
+                    <p><strong>Para eliminar una hoja:</strong></p>
+                    <ol>
+                        <li>Clic derecho en la pestana de la hoja</li>
+                        <li>Selecciona <strong>Eliminar</strong></li>
+                        <li>Confirma la eliminacion (¡los datos se borraran permanentemente!)</li>
+                    </ol>
+                    <p><strong>Para renombrar una hoja:</strong></p>
+                    <ol>
+                        <li>Clic derecho en la pestana de la hoja</li>
+                        <li>Selecciona <strong>Cambiar nombre</strong></li>
+                        <li>Escribe el nuevo nombre y presiona Enter</li>
+                    </ol>
+                    <p><strong>Para mover o copiar una hoja:</strong></p>
+                    <ol>
+                        <li>Clic derecho en la pestana de la hoja</li>
+                        <li>Selecciona <strong>Mover o copiar...</strong></li>
+                        <li>Elige la posicion destino</li>
+                        <li>Activa <strong>Crear una copia</strong> si deseas duplicarla</li>
+                    </ol>
+                    <h4>Atajos de teclado utiles</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Accion</th>
+                                <th>Atajo de teclado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Insertar fila</td>
+                                <td><span class="shortcut-key">Ctrl + Shift + +</span></td>
+                            </tr>
+                            <tr>
+                                <td>Eliminar fila</td>
+                                <td><span class="shortcut-key">Ctrl + -</span></td>
+                            </tr>
+                            <tr>
+                                <td>Insertar columna</td>
+                                <td><span class="shortcut-key">Ctrl + Espacio</span> luego <span class="shortcut-key">Ctrl + Shift + +</span></td>
+                            </tr>
+                            <tr>
+                                <td>Eliminar columna</td>
+                                <td><span class="shortcut-key">Ctrl + Espacio</span> luego <span class="shortcut-key">Ctrl + -</span></td>
+                            </tr>
+                            <tr>
+                                <td>Seleccionar fila completa</td>
+                                <td><span class="shortcut-key">Shift + Espacio</span></td>
+                            </tr>
+                            <tr>
+                                <td>Seleccionar columna completa</td>
+                                <td><span class="shortcut-key">Ctrl + Espacio</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4>Consejos importantes</h4>
+                    <ul>
+                        <li>Al insertar una fila, las filas existentes se desplazan <strong>hacia abajo</strong></li>
+                        <li>Al insertar una columna, las columnas existentes se desplazan <strong>hacia la derecha</strong></li>
+                        <li>Si insertas multiples filas o columnas, selecciona primero la cantidad que deseas insertar</li>
+                        <li>Excel ajusta automaticamente las referencias de formulas cuando insertas o eliminas filas/columnas</li>
+                        <li>Puedes <strong>ocultar</strong> filas/columnas en lugar de eliminarlas (clic derecho → Ocultar)</li>
+                        <li>Para <strong>mostrar</strong> filas/columnas ocultas, selecciona las adyacentes y usa clic derecho → Mostrar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 3</h3>
+                    <p><strong>Ejercicios practicos:</strong></p>
+                    <ol>
+                        <li>Crea un <strong>nuevo libro de Excel</strong> y guardalo como "Ejercicio_Filas_Columnas.xlsx"</li>
+                        <li>Escribe datos en las celdas A1 hasta D5 (nombres, edades, ciudades, notas)</li>
+                        <li><strong>Inserta una fila</strong> entre la fila 2 y 3 usando clic derecho</li>
+                        <li><strong>Inserta una columna</strong> entre la columna B y C usando la pestana Inicio</li>
+                        <li><strong>Elimina la fila 4</strong> usando el atajo <span class="shortcut-key">Ctrl + -</span></li>
+                        <li><strong>Elimina la columna D</strong> usando clic derecho</li>
+                        <li>Inserta una <strong>nueva hoja de trabajo</strong> y renombrala como "Practica"</li>
+                        <li>Crea una segunda hoja y nombrala "Resultados"</li>
+                        <li>Prueba <strong>arrastrar las pestanas</strong> de las hojas para cambiar su orden</li>
+                        <li><strong>Oculta</strong> una columna y luego <strong>muestrala</strong> de nuevo</li>
+                        <li>Copia datos de la primera hoja a la segunda usando <span class="shortcut-key">Ctrl + C</span> y <span class="shortcut-key">Ctrl + V</span></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 3</h3>
+                    <p><strong>Seleccion multiple:</strong> Puedes insertar o eliminar varias filas/columnas a la vez seleccionandolas primero. Por ejemplo, selecciona las filas 3, 4 y 5 (manteniendo Shift o Ctrl) y luego inserta: se agregaran 3 filas nuevas.</p>
+                    <p><strong>Deshacer errores:</strong> Si eliminas algo por accidente, presiona <span class="shortcut-key">Ctrl + Z</span> inmediatamente para deshacer. Excel guarda varios pasos de deshacer.</p>
+                    <p><strong>Cuidado al eliminar hojas:</strong> Eliminar una hoja completa borra todos sus datos permanentemente (no va a la papelera de reciclaje). Siempre verifica antes de confirmar. Considera ocultar la hoja en lugar de eliminarla si podrias necesitar los datos despues.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRACTICOS - Tema 3</h3>
+                    <ul class="checklist">
+                        <li>Crea una tabla con 10 estudiantes y sus notas, luego inserta una fila para un nuevo estudiante en la posicion 5</li>
+                        <li>Crea una tabla de productos y agrega una columna nueva para "Precio de venta" entre "Costo" y "Ganancia"</li>
+                        <li>Crea un libro con 3 hojas: "Enero", "Febrero", "Marzo" y organiza datos de ventas en cada una</li>
+                        <li>Prueba eliminar y recuperar (Ctrl+Z) una columna completa con datos</li>
+                        <li>Investiga como ocultar y mostrar hojas (clic derecho en la pestana → Ocultar / Mostrar)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="day-section locked" id="jueves" data-unlock-date="2026-07-23" data-password="COND23">
+            <div class="day-header">
+                <h2>📕 Jueves 23 de Julio - Formato Condicional para Resaltar Valores Importantes</h2>
+                <div class="day-theme">Aplicar formato automatico segun el valor de las celdas</div>
+                <div class="day-objective">
+                    <strong>Objetivo del tema:</strong> Aprender a usar el formato condicional para resaltar automaticamente datos importantes, tendencias y valores atipicos en las hojas de calculo.
+                </div>
+            </div>
+
+            <div class="lock-overlay" id="lock-jueves">
+                <div class="lock-icon">🔒</div>
+                <div class="lock-title">Contenido Bloqueado</div>
+                <div class="lock-subtitle">Este tema se desbloqueara automaticamente el:</div>
+                <div class="lock-date">📅 Jueves 23 de Julio</div>
+                <div class="lock-password-box">
+                    <input type="password" class="lock-input" id="input-jueves" placeholder="🔑 Contrasena del dia..." autocomplete="off">
+                    <button class="lock-btn" onclick="unlockDay('jueves')">Desbloquear</button>
+                </div>
+                <div class="lock-error" id="error-jueves"></div>
+                <div class="lock-hint">💡 Pide la contrasena a tu catedratico para acceder antes de tiempo</div>
+            </div>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Formato Condicional en Excel</h3>
+                    <p>El <strong>formato condicional</strong> cambia automaticamente la apariencia de las celdas segun su contenido. Permite visualizar rapidamente patrones, tendencias y valores importantes sin necesidad de analizar cada celda individualmente.</p>
+                    <p><strong>Tipos de formato condicional:</strong></p>
+                    <ul>
+                        <li><strong>Resaltar reglas de celdas:</strong> Mayor que, menor que, entre, igual a, texto que contiene, fecha, duplicados</li>
+                        <li><strong>Reglas superiores e inferiores:</strong> 10 superiores, 10 inferiores, por encima del promedio, por debajo del promedio</li>
+                        <li><strong>Barras de datos:</strong> Barras horizontales dentro de la celda que representan el valor</li>
+                        <li><strong>Escala de colores:</strong> Degradado de colores segun el valor (verde=alto, rojo=bajo)</li>
+                        <li><strong>Conjuntos de iconos:</strong> Flechas, semaforos, estrellas, banderas, etc.</li>
+                    </ul>
+                    <p><strong>Reglas de celdas disponibles:</strong></p>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Regla</th>
+                                <th>Uso</th>
+                                <th>Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Mayor que</strong></td>
+                                <td>Resalta valores superiores a un numero</td>
+                                <td>Notas mayores a 80</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Menor que</strong></td>
+                                <td>Resalta valores inferiores a un numero</td>
+                                <td>Stock menor a 10</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Entre</strong></td>
+                                <td>Resalta valores dentro de un rango</td>
+                                <td>Notas entre 60 y 80</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Igual a</strong></td>
+                                <td>Resalta valores exactos</td>
+                                <td>Productos con precio = 100</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Texto que contiene</strong></td>
+                                <td>Resalta celdas con texto especifico</td>
+                                <td>Ciudades que contienen "Solola"</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fecha</strong></td>
+                                <td>Resalta fechas segun criterio</td>
+                                <td>Fechas de esta semana</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Duplicados</strong></td>
+                                <td>Resalta valores repetidos</td>
+                                <td>Nombres duplicados en una lista</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 4</h3>
+                    <h4>Como aplicar formato condicional basico</h4>
+                    <ol>
+                        <li><strong>Selecciona</strong> el rango de celdas al que deseas aplicar el formato</li>
+                        <li>Ve a <strong>Inicio → Estilos → Formato condicional</strong></li>
+                        <li>Elige una categoria de reglas</li>
+                        <li>Configura los valores y el formato visual deseado</li>
+                        <li>Haz clic en <strong>Aceptar</strong></li>
+                    </ol>
+                    <h4>Ejemplos practicos de formato condicional</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Situacion</th>
+                                <th>Tipo de regla</th>
+                                <th>Configuracion</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Resaltar notas aprobadas</td>
+                                <td>Mayor que</td>
+                                <td>>= 60 → Relleno verde</td>
+                            </tr>
+                            <tr>
+                                <td>Resaltar notas reprobadas</td>
+                                <td>Menor que</td>
+                                <td>< 60 → Relleno rojo</td>
+                            </tr>
+                            <tr>
+                                <td>Mostrar nivel de stock</td>
+                                <td>Barras de datos</td>
+                                <td>Barras verdes en columna Stock</td>
+                            </tr>
+                            <tr>
+                                <td>Identificar temperaturas extremas</td>
+                                <td>Escala de colores</td>
+                                <td>Verde=alto, Rojo=bajo</td>
+                            </tr>
+                            <tr>
+                                <td>Indicar rendimiento de ventas</td>
+                                <td>Conjuntos de iconos</td>
+                                <td>Semaforos (verde/amarillo/rojo)</td>
+                            </tr>
+                            <tr>
+                                <td>Encontrar datos duplicados</td>
+                                <td>Duplicados</td>
+                                <td>Relleno rojo claro</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4>Gestionar reglas de formato condicional</h4>
+                    <p>Para ver, editar o eliminar reglas existentes:</p>
+                    <ol>
+                        <li>Ve a <strong>Inicio → Formato condicional → Administrar reglas</strong></li>
+                        <li>Selecciona el ambito: hoja actual o seleccion</li>
+                        <li>Veras todas las reglas aplicadas</li>
+                        <li>Puedes <strong>editar</strong>, <strong>eliminar</strong> o cambiar el <strong>orden</strong> de las reglas</li>
+                    </ol>
+                    <h4>Borrar formato condicional</h4>
+                    <ul>
+                        <li><strong>Borrar de celdas seleccionadas:</strong> Formato condicional → Borrar reglas → Borrar reglas de celdas seleccionadas</li>
+                        <li><strong>Borrar de toda la hoja:</strong> Formato condicional → Borrar reglas → Borrar reglas de toda la hoja</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 4</h3>
+                    <p><strong>Ejercicios practicos:</strong></p>
+                    <ol>
+                        <li>Crea una tabla de <strong>calificaciones</strong> con 10 estudiantes y 3 examenes</li>
+                        <li>Calcula el promedio de cada estudiante</li>
+                        <li>Aplica formato condicional <strong>Mayor que</strong> a los promedios: >= 80 → verde</li>
+                        <li>Aplica formato condicional <strong>Menor que</strong> a los promedios: < 60 → rojo</li>
+                        <li>Crea una tabla de <strong>inventario</strong> con: Producto, Stock, Precio</li>
+                        <li>Aplica <strong>Barras de datos</strong> a la columna Stock para visualizar cantidades</li>
+                        <li>Aplica <strong>Escala de colores</strong> a la columna Precio (verde=caro, rojo=barato)</li>
+                        <li>Usa <strong>Conjuntos de iconos</strong> (semaforos) en la columna Stock para indicar nivel</li>
+                        <li>Crea una lista de nombres con algunos <strong>duplicados</strong> y usala regla Duplicados para encontrarlos</li>
+                        <li>Prueba <strong>Administrar reglas</strong> para ver todas las reglas aplicadas</li>
+                        <li>Guarda como <strong>"Formato_Condicional.xlsx"</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 4</h3>
+                    <p><strong>No abuses del formato condicional:</strong> Aplicar demasiadas reglas en la misma hoja puede hacer que Excel se vuelva lento. Usa el formato condicional estrategicamente en las areas mas importantes.</p>
+                    <p><strong>Prioridad de reglas:</strong> Cuando aplicas multiples reglas a las mismas celdas, el orden importa. La regla que este mas arriba en la lista tiene prioridad. Puedes cambiar el orden en "Administrar reglas".</p>
+                    <p><strong>Formato condicional + tablas:</strong> Si aplicas formato condicional a una tabla formateada ("Dar formato como tabla"), las reglas se expanden automaticamente cuando agregas nuevas filas. Es una combinacion muy poderosa.</p>
+                    <p><strong>Copiar formato condicional:</strong> Usa el <strong>Formato de pintor</strong> para copiar las reglas de formato condicional de un rango a otro. Haz doble clic en el pincel para usarlo varias veces.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRACTICOS - Tema 4</h3>
+                    <ul class="checklist">
+                        <li>Crea una tabla de calificaciones y resalta en verde las notas >= 80, en amarillo las entre 60-79, y en rojo las < 60</li>
+                        <li>Diseña un dashboard de ventas usando barras de datos para mostrar el desempeno mensual</li>
+                        <li>Crea una lista de empleados y usa duplicados para verificar que no haya nombres repetidos</li>
+                        <li>Usa escala de colores en una tabla de temperaturas de 30 dias</li>
+                        <li>Crea un indicador de rendimiento usando semaforos para 10 productos segun sus ventas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="day-section locked" id="viernes" data-unlock-date="2026-07-24" data-password="ORG24">
+            <div class="day-header">
+                <h2>📓 Viernes 24 de Julio - Gestion y Organizacion de Datos</h2>
+                <div class="day-theme">Aprender a ordenar, filtrar y organizar informacion de manera eficiente</div>
+                <div class="day-objective">
+                    <strong>Objetivo del tema:</strong> Dominar las herramientas de ordenamiento, filtrado y organizacion de datos para trabajar con grandes cantidades de informacion de forma efectiva.
+                </div>
+            </div>
+
+            <div class="lock-overlay" id="lock-viernes">
+                <div class="lock-icon">🔒</div>
+                <div class="lock-title">Contenido Bloqueado</div>
+                <div class="lock-subtitle">Este tema se desbloqueara automaticamente el:</div>
+                <div class="lock-date">📅 Viernes 24 de Julio</div>
+                <div class="lock-password-box">
+                    <input type="password" class="lock-input" id="input-viernes" placeholder="🔑 Contrasena del dia..." autocomplete="off">
+                    <button class="lock-btn" onclick="unlockDay('viernes')">Desbloquear</button>
+                </div>
+                <div class="lock-error" id="error-viernes"></div>
+                <div class="lock-hint">💡 Pide la contrasena a tu catedratico para acceder antes de tiempo</div>
+            </div>
+
+            <div class="definition-area">
+                <div class="area-content">
+                    <h3>📖 Gestion y Organizacion de Datos</h3>
+                    <p>Excel ofrece potentes herramientas para <strong>organizar</strong> grandes cantidades de datos. El <strong>ordenamiento</strong> permite clasificar datos segun criterios, y el <strong>filtrado</strong> permite mostrar solo los datos que cumplen ciertas condiciones.</p>
+                    <p><strong>Ordenamiento de datos:</strong></p>
+                    <ul>
+                        <li><strong>Orden ascendente:</strong> De menor a mayor (A-Z, 0-9, fechas antiguas a recientes)</li>
+                        <li><strong>Orden descendente:</strong> De mayor a menor (Z-A, 9-0, fechas recientes a antiguas)</li>
+                        <li><strong>Orden personalizado:</strong> Segun una lista personalizada (Lunes, Martes, Miercoles...)</li>
+                        <li><strong>Orden por multiples niveles:</strong> Primero por una columna, luego por otra</li>
+                    </ul>
+                    <p><strong>Filtrado de datos:</strong></p>
+                    <ul>
+                        <li><strong>Filtro automatico:</strong> Agrega flechas desplegables en los encabezados</li>
+                        <li><strong>Filtro por valor:</strong> Muestra solo las filas con valores especificos</li>
+                        <li><strong>Filtro por color:</strong> Muestra solo las filas con cierto color de celda o fuente</li>
+                        <li><strong>Filtros de texto:</strong> Contiene, empieza con, termina con, etc.</li>
+                        <li><strong>Filtros de numeros:</strong> Mayor que, menor que, entre, etc.</li>
+                        <li><strong>Filtros de fecha:</strong> Hoy, esta semana, este mes, etc.</li>
+                    </ul>
+                    <p><strong>Buscar y reemplazar:</strong></p>
+                    <ul>
+                        <li><strong>Buscar:</strong> <span class="shortcut-key">Ctrl + B</span> - Encuentra texto o valores</li>
+                        <li><strong>Reemplazar:</strong> <span class="shortcut-key">Ctrl + L</span> - Encuentra y cambia texto</li>
+                        <li><strong>Buscar en toda la hoja</strong> o en una <strong>seleccion</strong></li>
+                        <li>Opciones avanzadas: distinguir mayusculas/minusculas, buscar en formulas/valores</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notebook-area">
+                <div class="area-content">
+                    <h3>📓 COPIAR EN CUADERNO - Tema 5</h3>
+                    <h4>Como ordenar datos</h4>
+                    <ol>
+                        <li><strong>Selecciona</strong> cualquier celda dentro del rango de datos</li>
+                        <li>Ve a <strong>Datos → Ordenar y filtrar → Ordenar</strong></li>
+                        <li>En "Ordenar por", selecciona la columna principal</li>
+                        <li>Elige el <strong>criterio de orden</strong> (valores, color, fuente, icono)</li>
+                        <li>Elige el <strong>orden</strong> (ascendente, descendente, lista personalizada)</li>
+                        <li>Haz clic en <strong>Agregar nivel</strong> para ordenar por columnas adicionales</li>
+                        <li>Presiona <strong>Aceptar</strong></li>
+                    </ol>
+                    <h4>Como aplicar filtros</h4>
+                    <ol>
+                        <li><strong>Selecciona</strong> cualquier celda dentro del rango de datos</li>
+                        <li>Ve a <strong>Datos → Ordenar y filtrar → Filtro</strong> (o <span class="shortcut-key">Ctrl + Shift + L</span>)</li>
+                        <li>Apareceran <strong>flechas desplegables</strong> en los encabezados</li>
+                        <li>Haz clic en la flecha de la columna que deseas filtrar</li>
+                        <li>Desmarca <strong>(Seleccionar todo)</strong> y marca solo los valores que deseas ver</li>
+                        <li>O usa <strong>Filtros de numero/texto/fecha</strong> para criterios avanzados</li>
+                    </ol>
+                    <h4>Atajos de teclado para ordenar</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Accion</th>
+                                <th>Atajo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ordenar ascendente</td>
+                                <td><span class="shortcut-key">Alt + A + S + A</span></td>
+                            </tr>
+                            <tr>
+                                <td>Ordenar descendente</td>
+                                <td><span class="shortcut-key">Alt + A + S + D</span></td>
+                            </tr>
+                            <tr>
+                                <td>Activar/Desactivar filtro</td>
+                                <td><span class="shortcut-key">Ctrl + Shift + L</span></td>
+                            </tr>
+                            <tr>
+                                <td>Buscar</td>
+                                <td><span class="shortcut-key">Ctrl + B</span></td>
+                            </tr>
+                            <tr>
+                                <td>Reemplazar</td>
+                                <td><span class="shortcut-key">Ctrl + L</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4>Validacion de datos basica</h4>
+                    <p>Restringe lo que se puede escribir en una celda para mantener la calidad de los datos:</p>
+                    <ol>
+                        <li>Selecciona las celdas a restringir</li>
+                        <li>Ve a <strong>Datos → Validacion de datos</strong></li>
+                        <li>En "Permitir" elige: Numero entero, Decimal, Lista, Fecha, etc.</li>
+                        <li>Configura los criterios (entre, mayor que, lista de opciones)</li>
+                        <li>Agrega un <strong>mensaje de entrada</strong> y un <strong>mensaje de error</strong> si lo deseas</li>
+                    </ol>
+                    <h4>Autocompletar y listas personalizadas</h4>
+                    <p>Excel puede <strong>autocompletar</strong> datos basandose en patrones:</p>
+                    <ul>
+                        <li>Escribe "Enero" en A1 y arrastra el controlador de relleno → completa Febrero, Marzo, Abril...</li>
+                        <li>Escribe 1, 2 en A1:A2, selecciona ambas y arrastra → completa 3, 4, 5, 6...</li>
+                        <li>Escribe "Lunes" y arrastra → completa Martes, Miercoles...</li>
+                        <li>Escribe una fecha y arrastra → completa las fechas siguientes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="computer-area">
+                <div class="area-content">
+                    <h3>💻 TRABAJAR EN COMPUTADORA - Tema 5</h3>
+                    <p><strong>Ejercicios practicos:</strong></p>
+                    <ol>
+                        <li>Crea una tabla con: <strong>Nombre, Edad, Ciudad, Nota Final, Estado</strong> (15 estudiantes)</li>
+                        <li>Usa <strong>Ordenar</strong> para ordenar alfabeticamente por nombre (ascendente)</li>
+                        <li>Ordena por <strong>Nota Final</strong> de mayor a menor (descendente)</li>
+                        <li>Ordena por <strong>Ciudad</strong> (ascendente) y luego por <strong>Edad</strong> (descendente) usando orden personalizado</li>
+                        <li>Activa <strong>Filtros</strong> (<span class="shortcut-key">Ctrl + Shift + L</span>) y filtra solo los estudiantes de una ciudad especifica</li>
+                        <li>Filtra las notas <strong>mayores o iguales a 80</strong> usando Filtros de numero</li>
+                        <li>Usa <strong>Buscar y reemplazar</strong> (<span class="shortcut-key">Ctrl + L</span>) para cambiar "Solola" por "Guatemala" en toda la hoja</li>
+                        <li>Crea una <strong>lista desplegable</strong> usando Validacion de datos en la columna Estado (opciones: Aprobado, Reprobado, Pendiente)</li>
+                        <li>Intenta escribir un estado que no esta en la lista y observa el mensaje de error</li>
+                        <li>Usa el <strong>controlador de relleno</strong> para completar una serie de numeros del 1 al 20</li>
+                        <li>Prueba autocompletar los <strong>meses del ano</strong> arrastrando desde "Enero"</li>
+                        <li>Guarda como <strong>"Organizacion_Datos.xlsx"</strong></li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="tip-area">
+                <div class="area-content">
+                    <h3>💡 CONSEJO IMPORTANTE - Tema 5</h3>
+                    <p><strong>Selecciona toda la tabla antes de ordenar:</strong> Si ordenas una sola columna, los datos se desalinearan. Excel detecta automaticamente el rango de datos si seleccionas una celda dentro de la tabla, pero verifica que se haya seleccionado todo correctamente.</p>
+                    <p><strong>Filtros no eliminan datos:</strong> Cuando aplicas un filtro, solo se ocultan las filas que no cumplen el criterio. Los datos siguen estando ahi. Para ver todos los datos de nuevo, haz clic en el filtro y selecciona "(Seleccionar todo)".</p>
+                    <p><strong>Validacion de datos protege tu informacion:</strong> Si compartes una hoja con otros usuarios, la validacion de datos evita que ingresen valores incorrectos. Por ejemplo, puedes restringir una columna de edades para que solo acepte numeros entre 0 y 120.</p>
+                    <p><strong>Buscar con comodines:</strong> Usa * para reemplazar cualquier grupo de caracteres y ? para un solo caracter. Ejemplo: buscar "Mar*" encontrara Maria, Marcos, Martes, etc.</p>
+                </div>
+            </div>
+
+            <div class="exercise-area">
+                <div class="area-content">
+                    <h3>🎯 EJERCICIOS PRACTICOS - Tema 5</h3>
+                    <ul class="checklist">
+                        <li>Crea una tabla de 20 productos y ordenala por precio de menor a mayor</li>
+                        <li>Filtra una tabla de ventas para mostrar solo las de este mes</li>
+                        <li>Usa Buscar y reemplazar para estandarizar nombres de ciudades en toda la hoja</li>
+                        <li>Crea una lista desplegable de categorias de productos usando validacion de datos</li>
+                        <li>Usa autocompletar para generar una serie de fechas desde hoy hasta dentro de 30 dias</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="homework-box">
+                <h4>📚 TAREA PARA LA CASA - Tema 5</h4>
+                <ol>
+                    <li>Crea un <strong>reporte final</strong> que combine todo lo aprendido en la semana:
+                        <ul>
+                            <li><strong>Estructura:</strong> Una tabla con al menos 15 filas y 6 columnas de datos reales</li>
+                            <li><strong>Combinacion:</strong> Usa celdas combinadas para el titulo principal</li>
+                            <li><strong>Estilos:</strong> Aplica estilos de celda y un tema personalizado</li>
+                            <li><strong>Organizacion:</strong> Inserta filas/columnas donde sea necesario</li>
+                            <li><strong>Formato condicional:</strong> Resalta valores importantes con colores o iconos</li>
+                            <li><strong>Ordenamiento:</strong> Ordena los datos por al menos 2 criterios</li>
+                            <li><strong>Filtrado:</strong> Aplica filtros y demuestra que puedes filtrar por diferentes criterios</li>
+                            <li><strong>Validacion:</strong> Agrega validacion de datos en al menos una columna</li>
+                            <li><strong>Formato:</strong> Aplica bordes, colores, alineacion y ajusta anchos de columna</li>
+                        </ul>
+                    </li>
+                    <li>Guarda el archivo con tu nombre: <strong>"Reporte_Final_[TuNombre].xlsx"</strong></li>
+                    <li>Trae el archivo en una USB o subelo a la nube para la proxima clase</li>
+                </ol>
+            </div>
+        </section>
+
+        <footer>
+            <div style="font-size: 3em; margin-bottom: 10px;">📊</div>
+            <p><strong>Escuela Nacional de Ciencias Comerciales Solola</strong></p>
+            <p>Formando lideres para el desarrollo de Guatemala</p>
+            <div class="teacher-info">
+                <p style="font-size: 1.2em; font-weight: bold;">👨‍🏫 Catedratico: Mauro Alfredo Marroquin Godines</p>
+                <p>Guia de Microsoft Excel - Curso Basico</p>
+                <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">Material elaborado para el aprendizaje de herramientas informaticas comerciales</p>
+            </div>
+        </footer>
+    </div>
+
+    <button class="back-to-top" id="backToTop" title="Volver arriba">⬆️</button>
+
+    <script>
+        // ===== DATE-BASED UNLOCK SYSTEM =====
+        const unlockConfig = {
+            lunes: { date: "2026-07-20", password: "COMBINA20" },
+            martes: { date: "2026-07-21", password: "ESTILO21" },
+            miercoles: { date: "2026-07-22", password: "FILAS22" },
+            jueves: { date: "2026-07-23", password: "COND23" },
+            viernes: { date: "2026-07-24", password: "ORG24" }
+        };
+
+        function checkDateUnlock() {
+            const now = new Date();
+            const todayStr = now.getFullYear() + "-" + 
+                String(now.getMonth() + 1).padStart(2, "0") + "-" + 
+                String(now.getDate()).padStart(2, "0");
+
+            document.querySelectorAll('.day-section.locked').forEach(section => {
+                const dayId = section.id;
+                const unlockDate = section.getAttribute('data-unlock-date');
+                const password = section.getAttribute('data-password');
+
+                // Check if already manually unlocked (stored in session)
+                if (sessionStorage.getItem('unlocked_' + dayId) === 'true') {
+                    unlockSection(section, dayId, false);
+                    return;
+                }
+
+                // Check if date has passed or is today
+                if (todayStr >= unlockDate) {
+                    unlockSection(section, dayId, true);
+                }
+            });
+        }
+
+        function unlockSection(section, dayId, animate) {
+            section.classList.remove('locked');
+            const overlay = section.querySelector('.lock-overlay');
+            if (overlay) {
+                if (animate) {
+                    overlay.classList.add('unlock-animation');
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                    }, 800);
+                } else {
+                    overlay.style.display = 'none';
+                }
+            }
+            // Show all content areas
+            section.querySelectorAll('.area-content, .day-header .day-theme, .day-header .day-objective, .homework-box').forEach(el => {
+                el.style.display = '';
+            });
+        }
+
+        function unlockDay(dayId) {
+            const input = document.getElementById('input-' + dayId);
+            const errorDiv = document.getElementById('error-' + dayId);
+            const enteredPassword = input.value.trim().toUpperCase();
+            const correctPassword = unlockConfig[dayId].password;
+
+            if (enteredPassword === correctPassword) {
+                errorDiv.textContent = "";
+                errorDiv.className = "lock-success";
+                errorDiv.textContent = "✅ ¡Desbloqueado correctamente!";
+                sessionStorage.setItem('unlocked_' + dayId, 'true');
+
+                const section = document.getElementById(dayId);
+                setTimeout(() => {
+                    unlockSection(section, dayId, true);
+                }, 500);
+            } else {
+                errorDiv.className = "lock-error";
+                errorDiv.textContent = "❌ Contrasena incorrecta. Intenta de nuevo.";
+                input.value = "";
+                input.focus();
+
+                // Shake animation on input
+                input.style.animation = "none";
+                input.offsetHeight; // trigger reflow
+                input.style.animation = "shake 0.5s ease";
+            }
+        }
+
+        // Add shake animation
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20% { transform: translateX(-10px); }
+                40% { transform: translateX(10px); }
+                60% { transform: translateX(-5px); }
+                80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        // Check unlock on page load
+        checkDateUnlock();
+
+        // Allow Enter key to submit password
+        document.querySelectorAll('.lock-input').forEach(input => {
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const dayId = this.id.replace('input-', '');
+                    unlockDay(dayId);
+                }
+            });
+        });
+
+        // ===== SCROLL PROGRESS =====
+
+        window.addEventListener("scroll", function() {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollTop / scrollHeight) * 100;
+            document.getElementById("scrollProgress").style.width = scrolled + "%";
+        });
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById("backToTop");
+        window.addEventListener("scroll", function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add("visible");
+            } else {
+                backToTop.classList.remove("visible");
+            }
+        });
+        backToTop.addEventListener("click", function() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // ===== NAV ACTIVE STATE & TODAY HIGHLIGHT =====
+        const navLinks = document.querySelectorAll(".day-nav a");
+        const sections = document.querySelectorAll(".day-section");
+        const dayNav = document.getElementById("dayNav");
+        let lastScrollY = window.scrollY;
+        let ticking = false;
+
+        // Highlight current day based on real date
+        function highlightToday() {
+            const today = new Date();
+            const todayStr = today.getFullYear() + "-" + 
+                String(today.getMonth() + 1).padStart(2, "0") + "-" + 
+                String(today.getDate()).padStart(2, "0");
+
+            navLinks.forEach(link => {
+                link.classList.remove("today");
+                if (link.getAttribute("data-date") === todayStr) {
+                    link.classList.add("today");
+                }
+            });
+        }
+        highlightToday();
+
+        // Retractable nav bar - hide on scroll up, show on scroll down
+        function handleScroll() {
+            const currentScrollY = window.scrollY;
+
+            // Show/hide nav based on scroll direction
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                // Scrolling DOWN -> hide nav
+                dayNav.classList.add("nav-hidden");
+                dayNav.classList.remove("nav-visible");
+            } else {
+                // Scrolling UP -> show nav
+                dayNav.classList.remove("nav-hidden");
+                dayNav.classList.add("nav-visible");
+            }
+
+            lastScrollY = currentScrollY;
+            ticking = false;
+        }
+
+        window.addEventListener("scroll", function() {
+            if (!ticking) {
+                window.requestAnimationFrame(handleScroll);
+                ticking = true;
+            }
+
+            // Active section highlighting
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute("id");
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === "#" + current) {
+                    link.classList.add("active");
+                }
+            });
+        });
+
+        // ===== SEARCH =====
+        const searchInput = document.getElementById("searchInput");
+        const searchResults = document.getElementById("searchResults");
+        const searchBtn = document.getElementById("searchBtn");
+        const allContent = [];
+        document.querySelectorAll(".day-section").forEach((section, idx) => {
+            const title = section.querySelector("h2") ? section.querySelector("h2").textContent : "";
+            const text = section.textContent;
+            allContent.push({ id: section.id, title: title, text: text });
+        });
+        function performSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            searchResults.innerHTML = "";
+            if (query.length < 2) {
+                searchResults.classList.remove("active");
+                return;
+            }
+            const results = [];
+            allContent.forEach(item => {
+                if (item.text.toLowerCase().includes(query)) {
+                    const index = item.text.toLowerCase().indexOf(query);
+                    const preview = item.text.substring(Math.max(0, index - 40), index + 80) + "...";
+                    results.push({ id: item.id, title: item.title, preview: preview });
+                }
+            });
+            if (results.length > 0) {
+                results.forEach(result => {
+                    const div = document.createElement("div");
+                    div.className = "search-result-item";
+                    div.innerHTML = `<div class="search-result-title">${result.title}</div><div class="search-result-preview">${result.preview}</div>`;
+                    div.addEventListener("click", function() {
+                        document.getElementById(result.id).scrollIntoView({ behavior: "smooth" });
+                        searchResults.classList.remove("active");
+                        searchInput.value = "";
+                    });
+                    searchResults.appendChild(div);
+                });
+                searchResults.classList.add("active");
+            } else {
+                const div = document.createElement("div");
+                div.className = "search-result-item";
+                div.innerHTML = `<div class="search-result-title">No se encontraron resultados</div>`;
+                searchResults.appendChild(div);
+                searchResults.classList.add("active");
+            }
+        }
+        searchInput.addEventListener("input", performSearch);
+        searchBtn.addEventListener("click", performSearch);
+        document.addEventListener("click", function(e) {
+            if (!e.target.closest(".search-container")) {
+                searchResults.classList.remove("active");
+            }
+        });
+
+        // ===== COLLAPSIBLE =====
+        document.querySelectorAll(".definition-area, .notebook-area, .computer-area, .image-area, .exercise-area, .tip-area").forEach(area => {
+            const content = area.querySelector(".area-content");
+            if (content) {
+                const toggle = document.createElement("div");
+                toggle.style.cssText = "cursor:pointer;position:absolute;top:10px;right:15px;font-size:1.2em;";
+                toggle.innerHTML = "▼";
+                area.appendChild(toggle);
+                toggle.addEventListener("click", function(e) {
+                    e.stopPropagation();
+                    content.classList.toggle("collapsed");
+                    toggle.innerHTML = content.classList.contains("collapsed") ? "▶" : "▼";
+                });
+            }
+        });
+
+        // ===== DARK MODE =====
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle.addEventListener("click", function() {
+            document.body.classList.toggle("dark-mode");
+            themeToggle.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+        });
+
+        // ===== NAV CLOCK =====
+        const diasSemana = ["Domingo", "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado"];
+        const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        function updateNavClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, "0");
+            const minutes = String(now.getMinutes()).padStart(2, "0");
+            const seconds = String(now.getSeconds()).padStart(2, "0");
+            const diaSemana = diasSemana[now.getDay()];
+            const dia = now.getDate();
+            const mes = meses[now.getMonth()];
+            const anio = now.getFullYear();
+
+            document.getElementById("clockTime").textContent = hours + ":" + minutes + ":" + seconds;
+            document.getElementById("clockDate").textContent = diaSemana + ", " + dia + " de " + mes + " de " + anio;
+        }
+        updateNavClock();
+        setInterval(updateNavClock, 1000);
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener("click", function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute("href"));
+                if (target) {
+                    target.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
